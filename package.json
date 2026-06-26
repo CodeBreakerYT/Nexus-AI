@@ -1,0 +1,10 @@
+{
+  "name": "nexus-ai-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nexus AI - premium landing page for an AI-driven data automation platform (Frontend Battle Phase 1)",
+  "scripts": {
+    "dev": "npx --yes serve . -l 5173",
+    "start": "npx --yes serve . -l 5173"
+  }
+}

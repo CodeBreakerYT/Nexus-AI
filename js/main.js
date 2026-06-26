@@ -294,14 +294,17 @@ const syncHeaderOffset = (() => {
       if (!amountEl) return;
       const monthlyEquivalent = computeMonthlyEquivalent(tier, currency, cycle);
 
-      // Isolated DOM write: only this text node changes.
-      amountEl.textContent = `${symbol}${formatAmount(monthlyEquivalent, currency)}`;
-      periodEl.textContent = "/mo";
-
+      // Isolated DOM writes: only these text nodes change. Annual billing
+      // displays the actual amount charged per year (/year), not a
+      // monthly-equivalent figure mislabeled as "/mo".
       if (cycle === "annual") {
         const annualTotal = monthlyEquivalent * 12;
-        subEl.textContent = `Billed ${symbol}${formatAmount(annualTotal, currency)} annually`;
+        amountEl.textContent = `${symbol}${formatAmount(annualTotal, currency)}`;
+        periodEl.textContent = "/year";
+        subEl.textContent = `${symbol}${formatAmount(monthlyEquivalent, currency)}/mo, billed annually`;
       } else {
+        amountEl.textContent = `${symbol}${formatAmount(monthlyEquivalent, currency)}`;
+        periodEl.textContent = "/mo";
         subEl.textContent = "Billed monthly, cancel anytime";
       }
     });
